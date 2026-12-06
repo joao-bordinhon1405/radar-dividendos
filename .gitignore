@@ -1,0 +1,8 @@
+# Arquivo com a chave real da API (não enviar para o repositório)
+config.js
+
+# Arquivos de sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

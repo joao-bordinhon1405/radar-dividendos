@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radar de Dividendos | Planejador de Renda Passiva</title>
+  <!-- Bootstrap 5 CSS Local -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+  <!-- Barra de Navegação -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        📈 Radar de Dividendos
+      </a>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+
+    <div id="banner-data-com" class="alert alert-warning alert-dismissible fade show shadow-sm d-none align-items-center justify-content-between" role="alert">
+  <div class="d-flex align-items-center">
+    <span class="fs-4 me-3">🔔</span>
+    <div id="texto-alerta-data-com">
+      <!-- Preenchido dinamicamente pelo JS -->
+    </div>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <a id="btn-google-agenda" href="#" target="_blank" class="btn btn-sm btn-dark fw-semibold">
+      📅 Adicionar ao Google Agenda
+    </a>
+    <button type="button" class="btn-close position-static" data-bs-dismiss="alert" aria-label="Fechar"></button>
+  </div>
+</div>
+
+
+    <!-- USER STORY 3: Calculadora de Metas -->
+    <section class="mb-5">
+      <h2 class="h4 mb-3 text-secondary">Calculadora de Meta Mensal</h2>
+      <div class="row g-4">
+        
+        <!-- Formulário de Entrada -->
+        <div class="col-md-5">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <h5 class="card-title mb-3">Simular Ativo</h5>
+              <form id="form-calculadora">
+                <div class="mb-3">
+                  <label for="ticker" class="form-label">Código do Ativo (Ticker)</label>
+                  <input 
+                    type="text" 
+                    class="form-control text-uppercase" 
+                    id="ticker" 
+                    list="listaAtivosB3" 
+                    placeholder="Ex: MXRF11, BBAS3" 
+                    autocomplete="off" 
+                    required
+                  >
+                  <datalist id="listaAtivosB3"></datalist>
+                </div>
+                <div class="mb-3">
+                  <label for="metaMensal" class="form-label">Quanto quer receber por mês? (R$)</label>
+                  <input type="number" class="form-control" id="metaMensal" placeholder="Ex: 500,00" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-semibold">
+                  🧮 Calcular Meta
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards de Resultado -->
+        <div class="col-md-7">
+          <div class="row g-3 h-100">
+            <div class="col-sm-6">
+              <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex flex-column justify-content-center">
+                  <span class="text-muted small">Cotas Necessárias</span>
+                  <h3 class="fw-bold text-dark mt-1" id="res-cotas">0 cotas</h3>
+                  <small class="text-success" id="res-ultimo-div">Último div: R$ 0,00/cota</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex flex-column justify-content-center">
+                  <span class="text-muted small">Investimento Total Estimado</span>
+                  <h3 class="fw-bold text-success mt-1" id="res-investimento">R$ 0,00</h3>
+                  <small class="text-muted" id="res-cotacao">Cotação atual: R$ 0,00</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="card shadow-sm border-0 bg-white">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="mb-0">Gostou da simulação?</h6>
+                    <small class="text-muted">Adicione à sua carteira para acompanhar a previsão anual.</small>
+                  </div>
+                  <button type="button" class="btn btn-outline-success btn-sm" id="btn-salvar-carteira">
+                    ➕ Salvar na Carteira
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- USER STORY 2: Previsão de Recebimentos Futuros -->
+    <section>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0 text-secondary">Previsão de Renda Passiva (Próximos 12 Meses)</h2>
+        <span class="badge bg-success fs-6" id="total-anual-previsto">Total Previsto: R$ 0,00/ano</span>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Ativo</th>
+                <th>Qtd. Cotas</th>
+                <th>Média Mensal Est.</th>
+                <th>Previsão Anual</th>
+                <th>Próxima Data Com</th>
+                <th class="text-end">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-carteira">
+              <!-- Preenchido dinamicamente pelo script.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-muted py-4 mt-5 border-top">
+    <small>Projeto de Estudos - Engenharia de Software &bull; Dados meramente ilustrativos</small>
+  </footer>
+
+  <!-- Bootstrap 5 JS Local -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- Seu arquivo JavaScript -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

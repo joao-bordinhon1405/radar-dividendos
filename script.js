@@ -89,6 +89,17 @@ async function carregarListaAtivosB3() {
 async function buscarDadosAtivoNaAPI(ticker) {
   const url = "https://brapi.dev/api/quote/" + ticker;
 
+  // 1º: Pega ou pede o token ANTES de chamar a API
+  let token = obterTokenBrapi();
+  if (!token) {
+    token = prompt("Cole seu Token gratuito da Brapi (ficará salvo no seu navegador):");
+    if (token && token.trim() !== "") {
+      token = token.trim();
+      localStorage.setItem("BRAPI_TOKEN", token);
+    }
+  }
+
+  // 2º: Agora sim faz a chamada usando o token
   const resposta = await fetch(url, {
     method: "GET",
     headers: { "Authorization": `Bearer ${token}` }
@@ -99,15 +110,6 @@ async function buscarDadosAtivoNaAPI(ticker) {
   }
 
   const dados = await resposta.json();
-
-let token = obterTokenBrapi();
-if (!token) {
-    token = prompt("Cole seu Token gratuito da Brapi (ficará salvo no seu navegador):");
-    if (token && token.trim() !== "") {
-        token = token.trim();
-        localStorage.setItem("BRAPI_TOKEN", token);
-    }
-}
 
   if (!dados.results || dados.results.length === 0) {
     throw new Error("Ticker não encontrado na B3.");

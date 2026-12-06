@@ -2,23 +2,12 @@
 // 1. CONFIGURAÇÃO DA API REAL (BRAPI) + DADOS DE DIVIDENDOS
 // =========================================================================
 function obterTokenBrapi() {
-    // 1. Tenta pegar do arquivo config.js (ambiente local)
     if (typeof CONFIG !== "undefined" && CONFIG.BRAPI_TOKEN && CONFIG.BRAPI_TOKEN !== "SEU_TOKEN_DA_BRAPI_AQUI") {
         return CONFIG.BRAPI_TOKEN;
     }
-
-    // 2. Tenta pegar do localStorage (caso esteja rodando no GitHub Pages sem o config.js)
-    let tokenSalvo = localStorage.getItem("BRAPI_TOKEN");
-    if (!tokenSalvo) {
-        tokenSalvo = prompt("Insira seu Token gratuito da API Brapi (ele ficará salvo apenas no seu navegador):");
-        if (tokenSalvo) {
-            localStorage.setItem("BRAPI_TOKEN", tokenSalvo.trim());
-        }
-    }
-    return tokenSalvo;
+    return localStorage.getItem("BRAPI_TOKEN");
 }
 
-const BRAPI_TOKEN = obterTokenBrapi();
 
 
 const historicoDividendosLocal = {
@@ -110,6 +99,15 @@ async function buscarDadosAtivoNaAPI(ticker) {
   }
 
   const dados = await resposta.json();
+
+let token = obterTokenBrapi();
+if (!token) {
+    token = prompt("Cole seu Token gratuito da Brapi (ficará salvo no seu navegador):");
+    if (token && token.trim() !== "") {
+        token = token.trim();
+        localStorage.setItem("BRAPI_TOKEN", token);
+    }
+}
 
   if (!dados.results || dados.results.length === 0) {
     throw new Error("Ticker não encontrado na B3.");

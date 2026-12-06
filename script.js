@@ -91,7 +91,7 @@ async function buscarDadosAtivoNaAPI(ticker) {
 
   const resposta = await fetch(url, {
     method: "GET",
-    headers: { "Authorization": `Bearer ${BRAPI_TOKEN}` }
+    headers: { "Authorization": `Bearer ${token}` }
   });
 
   if (!resposta.ok) {
